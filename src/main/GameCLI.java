@@ -1,13 +1,23 @@
 import java.util.Scanner;
 
 public class GameCLI implements Game {
-  private GameState gameState;
-  Scanner scanner = new Scanner(System.in);
+  private final GameState gameState;
+  Scanner scanner;
   private int currentInput;
+
+  GameCLI() {
+    gameState = new GameState();
+    scanner = new Scanner(System.in);
+  }
 
   @Override
   public void startGame() {
+    int rand = randomNumber(1, 100);
+    gameState.setTargetNumber(rand);
+  }
 
+  private int randomNumber(int start, int end) {
+    return (int) (start + Math.random() * (end - start));
   }
 
   @Override
@@ -17,7 +27,7 @@ public class GameCLI implements Game {
 
   @Override
   public String difficultyPrompt() {
-    return "";
+    return "Difficult\n1. Easy\n2. Medium\n3. Hard";
   }
 
   @Override
@@ -34,7 +44,7 @@ public class GameCLI implements Game {
 
   @Override
   public String guessPrompt() {
-    return "";
+    return "Enter your guess";
   }
 
   @Override
@@ -68,7 +78,7 @@ public class GameCLI implements Game {
 
   @Override
   public String playAgainPrompt() {
-    return "";
+    return "Want to play again? Press 1";
   }
 
   @Override

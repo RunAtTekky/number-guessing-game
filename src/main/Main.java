@@ -1,3 +1,25 @@
 void main() {
-  System.out.println("Welcome to number guessing game");
+  Game game = new GameCLI();
+  gameLoop(game);
+
+}
+
+void gameLoop(Game game) {
+  System.out.println(game.welcomeMessage());
+  System.out.println(game.difficultyPrompt());
+  game.chooseDifficulty();
+
+  game.startGame();
+
+  while (!game.isGameOver()) {
+    System.out.println(game.guessPrompt());
+    game.takeInput();
+
+    System.out.println(game.getHint());
+  }
+
+  System.out.println(game.playAgainPrompt());
+  if (game.playAgain()) {
+    gameLoop(game);
+  }
 }
