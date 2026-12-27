@@ -3,13 +3,21 @@ public interface Game {
 
   String welcomeMessage();
 
+  String difficultyPrompt();
+
   void chooseDifficulty();
+
+  String guessPrompt();
 
   int takeInput();
 
   int compare();
 
+  String getHint();
+
   boolean isGameOver();
+
+  String playAgainPrompt();
 
   boolean playAgain();
 }
