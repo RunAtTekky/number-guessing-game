@@ -4,14 +4,17 @@ public class GameCLI implements Game {
   private final GameState gameState;
   Scanner scanner;
   private int currentInput;
+  private int guessesMade;
 
   GameCLI() {
     gameState = new GameState();
     scanner = new Scanner(System.in);
+    guessesMade = 0;
   }
 
   @Override
   public void startGame() {
+    guessesMade = 0;
     int rand = randomNumber(1, 100);
     gameState.setTargetNumber(rand);
   }
@@ -44,13 +47,19 @@ public class GameCLI implements Game {
 
   @Override
   public String guessPrompt() {
-    return "Enter your guess";
+    return "Guesses: " + guessesMade + "/" + gameState.getDifficulty().numberOfChoices() + "\nEnter your guess";
   }
 
   @Override
   public int takeInput() {
     currentInput = scanner.nextInt();
     return currentInput;
+  }
+
+  @Override
+  public void guessInput() {
+    guessesMade++;
+    takeInput();
   }
 
   @Override
@@ -73,7 +82,7 @@ public class GameCLI implements Game {
 
   @Override
   public boolean isGameOver() {
-    return compare() == 0;
+    return guessesMade >= gameState.getDifficulty().numberOfChoices() || compare() == 0 ;
   }
 
   @Override

@@ -13,7 +13,7 @@ void gameLoop(Game game) {
 
   while (!game.isGameOver()) {
     System.out.println(game.guessPrompt());
-    game.takeInput();
+    game.guessInput();
 
     System.out.println(game.getHint());
   }

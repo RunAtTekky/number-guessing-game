@@ -11,6 +11,8 @@ public interface Game {
 
   int takeInput();
 
+  void guessInput();
+
   int compare();
 
   String getHint();
