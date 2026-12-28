@@ -10,13 +10,14 @@ void gameLoop(GameView gameView) {
 
   gameView.startGame();
 
-  while (!gameView.isGameOver()) {
+  do {
     System.out.println(gameView.guessPrompt());
     var res = gameView.guessInput();
 
     System.out.println(gameView.guessResultMessage(res));
-    if (res == Result.CORRECT) break;
-  }
+  } while (!gameView.isGameOver());
+
+  System.out.println(gameView.gameOverResultMessage());
 
   System.out.println(gameView.playAgainPrompt());
   if (gameView.playAgainInput()) {

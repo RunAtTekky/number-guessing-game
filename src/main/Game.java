@@ -10,4 +10,6 @@ public interface Game {
   int getTotalChances();
 
   boolean isGameOver();
+
+  boolean hasWon();
 }

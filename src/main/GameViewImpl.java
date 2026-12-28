@@ -58,8 +58,13 @@ public class GameViewImpl implements GameView {
   }
 
   @Override
+  public String gameOverResultMessage() {
+    return "You " + (game.hasWon() ? "WON" : "LOST\n");
+  }
+
+  @Override
   public String playAgainPrompt() {
-    return "Want to play again?\nPress 1\n";
+    return "\nWant to play again?\nPress 1";
   }
 
   @Override

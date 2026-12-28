@@ -15,6 +15,8 @@ public interface GameView {
 
   boolean isGameOver();
 
+  String gameOverResultMessage();
+
   String playAgainPrompt();
 
   boolean playAgainInput();

@@ -4,6 +4,7 @@ public class GameImpl implements Game {
   private final int END;
 
   private int guessesMade;
+  private int currentGuess;
 
   GameImpl() {
     this(1, 100);
@@ -28,6 +29,9 @@ public class GameImpl implements Game {
 
   @Override
   public Result compare(int input) {
+    guessesMade++;
+    currentGuess = input;
+
     if (input < gameState.getTargetNumber()) return Result.LOWER;
     else if (input > gameState.getTargetNumber()) return Result.HIGHER;
     return Result.CORRECT;
@@ -45,7 +49,12 @@ public class GameImpl implements Game {
 
   @Override
   public boolean isGameOver() {
-    return getCurrentChances() >= getTotalChances();
+    return hasWon() || getCurrentChances() >= getTotalChances();
+  }
+
+  @Override
+  public boolean hasWon() {
+    return currentGuess == gameState.getTargetNumber();
   }
 
   private int randomNumber() {
