@@ -1,25 +1,11 @@
 public interface Game {
   void startGame();
 
-  String welcomeMessage();
+  Result compare(int input);
 
-  String difficultyPrompt();
+  int getCurrentChances();
 
-  void chooseDifficulty();
-
-  String guessPrompt();
-
-  int takeInput();
-
-  void guessInput();
-
-  int compare();
-
-  String getHint();
+  int getTotalChances();
 
   boolean isGameOver();
-
-  String playAgainPrompt();
-
-  boolean playAgain();
 }

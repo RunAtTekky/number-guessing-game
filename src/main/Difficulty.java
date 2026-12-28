@@ -4,13 +4,13 @@ public enum Difficulty {
   HARD(3),
   ;
 
-  private final int choices;
+  private final int chances;
 
-  Difficulty(int choices) {
-    this.choices = choices;
+  Difficulty(int chances) {
+    this.chances = chances;
   }
 
   public int numberOfChoices() {
-    return choices;
+    return chances;
   }
 }
