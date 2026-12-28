@@ -1,22 +1,20 @@
 import java.util.Scanner;
 
-public class GameCLI implements Game {
+public class GameImpl implements Game {
   private final GameState gameState;
-  Scanner scanner;
+  private final Scanner scanner;
   private int currentInput;
   private int guessesMade;
 
-  GameCLI() {
+  GameImpl() {
     gameState = new GameState();
     scanner = new Scanner(System.in);
-    guessesMade = 0;
   }
 
   @Override
   public void startGame() {
     guessesMade = 0;
-    int rand = randomNumber(1, 100);
-    gameState.setTargetNumber(rand);
+    gameState.setTargetNumber(randomNumber(1, 100));
   }
 
   private int randomNumber(int start, int end) {

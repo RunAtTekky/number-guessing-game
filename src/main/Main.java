@@ -1,5 +1,5 @@
 void main() {
-  Game game = new GameCLI();
+  Game game = new GameImpl();
   gameLoop(game);
 
 }
