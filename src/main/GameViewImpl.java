@@ -59,7 +59,7 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String gameOverResultMessage() {
-    return "You " + (game.hasWon() ? "WON" : "LOST\n");
+    return "You " + (game.hasWon() ? "WON in " + game.getCurrentChances() + " attempts" : "LOST\n");
   }
 
   @Override
