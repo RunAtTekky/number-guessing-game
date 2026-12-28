@@ -1,25 +1,26 @@
 void main() {
-  Game game = new GameImpl();
-  gameLoop(game);
+  GameView gameView = new GameViewImpl();
+  gameLoop(gameView);
 
 }
 
-void gameLoop(Game game) {
-  System.out.println(game.welcomeMessage());
-  System.out.println(game.difficultyPrompt());
-  game.chooseDifficulty();
+void gameLoop(GameView gameView) {
+  System.out.println(gameView.welcomeMessage());
+  System.out.println(gameView.chooseDifficultyPrompt());
+  gameView.chooseDifficultyInput();
 
-  game.startGame();
+  gameView.startGame();
 
-  while (!game.isGameOver()) {
-    System.out.println(game.guessPrompt());
-    game.guessInput();
+  while (!gameView.isGameOver()) {
+    System.out.println(gameView.guessPrompt());
+    var res = gameView.guessInput();
 
-    System.out.println(game.getHint());
+    System.out.println(gameView.guessResultMessage(res));
+    if (res == Result.CORRECT) break;
   }
 
-  System.out.println(game.playAgainPrompt());
-  if (game.playAgain()) {
-    gameLoop(game);
+  System.out.println(gameView.playAgainPrompt());
+  if (gameView.playAgainInput()) {
+    gameLoop(gameView);
   }
 }

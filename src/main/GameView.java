@@ -5,11 +5,15 @@ public interface GameView {
 
   void chooseDifficultyInput();
 
+  void startGame();
+
   String guessPrompt();
 
   Result guessInput();
 
-  String guessResultMessage();
+  String guessResultMessage(Result result);
+
+  boolean isGameOver();
 
   String playAgainPrompt();
 

@@ -1,6 +1,8 @@
 public interface Game {
   void startGame();
 
+  void setDifficulty(Difficulty difficulty);
+
   Result compare(int input);
 
   int getCurrentChances();

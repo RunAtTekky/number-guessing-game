@@ -22,6 +22,11 @@ public class GameImpl implements Game {
   }
 
   @Override
+  public void setDifficulty(Difficulty difficulty) {
+    gameState.setDifficulty(difficulty);
+  }
+
+  @Override
   public Result compare(int input) {
     if (input < gameState.getTargetNumber()) return Result.LOWER;
     else if (input > gameState.getTargetNumber()) return Result.HIGHER;
