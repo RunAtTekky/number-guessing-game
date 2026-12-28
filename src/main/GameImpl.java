@@ -38,6 +38,16 @@ public class GameImpl implements Game {
   }
 
   @Override
+  public int getCurrentGuess() {
+    return currentGuess;
+  }
+
+  @Override
+  public int getTargetNumber() {
+    return gameState.getTargetNumber();
+  }
+
+  @Override
   public int getCurrentChances() {
     return guessesMade;
   }

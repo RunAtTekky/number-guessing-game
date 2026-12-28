@@ -5,6 +5,10 @@ public interface Game {
 
   Result compare(int input);
 
+  int getCurrentGuess();
+
+  int getTargetNumber();
+
   int getCurrentChances();
 
   int getTotalChances();

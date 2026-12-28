@@ -49,7 +49,10 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String guessResultMessage(Result result) {
-    return "\nYour guess is: " + result;
+    if (result == Result.CORRECT) {
+      return "\nCORRRRRRRECT";
+    }
+    return "\nIncorrect! " + game.getCurrentGuess() + " is " + result + " than the target number";
   }
 
   @Override
@@ -59,7 +62,7 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String gameOverResultMessage() {
-    return "You " + (game.hasWon() ? "WON in " + game.getCurrentChances() + " attempts" : "LOST\n");
+    return "You " + (game.hasWon() ? "WON in " + game.getCurrentChances() + " attempts" : "LOST\n") + "\nThe answer was: " + game.getTargetNumber();
   }
 
   @Override
