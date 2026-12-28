@@ -11,12 +11,12 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String welcomeMessage() {
-    return "Welcome";
+    return "Welcome to the Number Guessing Game!\nI'm thinking of a number between 1 and 100.\n";
   }
 
   @Override
   public String chooseDifficultyPrompt() {
-    return "Difficulty";
+    return "Choose Difficulty:\n1. Easy (10 chances)\n2. Medium (5 chances)\n3. Hard (3 chances)";
   }
 
   @Override
@@ -38,7 +38,7 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String guessPrompt() {
-    return "Guess";
+    return "\n" + game.getCurrentChances() + "/" + game.getTotalChances() + "\nGuess the number:";
   }
 
   @Override
@@ -49,7 +49,7 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String guessResultMessage(Result result) {
-    return "Result: " + result;
+    return "\nYour guess is: " + result;
   }
 
   @Override
@@ -59,7 +59,7 @@ public class GameViewImpl implements GameView {
 
   @Override
   public String playAgainPrompt() {
-    return "Play again";
+    return "Want to play again?\nPress 1\n";
   }
 
   @Override

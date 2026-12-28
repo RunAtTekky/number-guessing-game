@@ -1,7 +1,6 @@
 void main() {
   GameView gameView = new GameViewImpl();
   gameLoop(gameView);
-
 }
 
 void gameLoop(GameView gameView) {
